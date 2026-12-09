@@ -66,27 +66,34 @@ api.interceptors.response.use(
 )
 
 // Request methods wrapper
+
+// Request methods wrapper
 export const request = {
   get: <T = unknown>(url: string, config?: AxiosRequestConfig): Promise<T> => {
-    return api.get(url, config)
+    return api.get(url, config) as unknown as Promise<T>
   },
+
   post: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> => {
     // Use mock for login in development mode
     if (isMockMode() && url === '/auth/login' && data && typeof data === 'object' && 'username' in data && 'password' in data) {
       return mockLogin(String(data.username), String(data.password)) as Promise<T>
     }
-    return api.post(url, data, config) as Promise<T>
+    return api.post(url, data, config) as unknown as Promise<T>
   },
+
   put: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> => {
-    return api.put(url, data, config)
+    return api.put(url, data, config) as unknown as Promise<T>
   },
+
   delete: <T = unknown>(url: string, config?: AxiosRequestConfig): Promise<T> => {
-    return api.delete(url, config)
+    return api.delete(url, config) as unknown as Promise<T>
   },
+
   patch: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> => {
-    return api.patch(url, data, config)
+    return api.patch(url, data, config) as unknown as Promise<T>
   },
 }
+
 
 export default api
 
