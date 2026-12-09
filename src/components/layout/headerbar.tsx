@@ -111,7 +111,7 @@ const Headerbar = (props: HeaderbarProps) => {
             overflow: 'hidden',
             textOverflow: 'ellipsis',
           }}>
-            {isMobile ? 'Dashboard' : 'React Admin Dashboard'}
+            {isMobile ? 'Dashboard' : 'Cloud Admin Portal'}
           </h2>
         </div>
         <div style={{ 
